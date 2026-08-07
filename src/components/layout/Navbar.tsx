@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link, NavLink } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { Menu, X, LayoutDashboard, ChevronDown, Phone } from "lucide-react"
+import { Menu, X, ChevronDown, Phone } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { TYPE_CONFIGS } from "@/hooks/usePropertiesByType"
 

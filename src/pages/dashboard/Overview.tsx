@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { motion } from "framer-motion"
 import { properties, financialData, initialClientRequests } from "@/data/mockData"
-import { Home, TrendingUp, Eye, MessageSquare, ArrowRight, Activity, Calendar as CalendarIcon, Clock, CheckCircle } from "lucide-react"
+import { Home, TrendingUp, Eye, MessageSquare, ArrowRight, Activity, Clock, CheckCircle } from "lucide-react"
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
@@ -117,7 +117,7 @@ export function DashboardOverview() {
               <Tooltip
                 cursor={{ fill: '#f8fafc' }}
                 contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                formatter={(value: number) => [formatPrice(value), "Revenus"]}
+                formatter={(value: any) => [formatPrice(value as number), "Revenus"]}
                 labelStyle={{ fontWeight: 'bold', color: '#0f172a', marginBottom: '4px' }}
               />
               <Bar dataKey="revenus" fill="#0f172a" radius={[4, 4, 0, 0]} maxBarSize={50} />

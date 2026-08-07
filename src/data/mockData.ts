@@ -33,7 +33,7 @@ export interface DetailedAmenity {
 export interface Property {
   id: number;
   title: string;
-  category: 'Appartement' | 'Maison' | 'Villa' | 'Studio' | 'Bureau' | 'Espace Commercial' | 'Terrain';
+  category: 'Appartement' | 'Maison' | 'Villa' | 'Studio' | 'Bureau' | 'Espace Commercial' | 'Terrain' | 'Garage';
   type: 'A Vendre' | 'A Louer';
   price: number;
   city: string;

@@ -1,4 +1,4 @@
-import { ShieldCheck, MessageCircle, Clock, CalendarDays } from "lucide-react"
+import { ShieldCheck, MessageCircle, Clock } from "lucide-react"
 import type { Agent } from "@/data/mockData"
 import { Button } from "@/components/ui/button"
 

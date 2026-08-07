@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom"
 import { properties, agents } from "@/data/mockData"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { MapPin, ArrowLeft, Phone, Mail, Check, Star, Share, Heart } from "lucide-react"
+import { MapPin, Check, Star, Share, Heart } from "lucide-react"
 import { useState } from "react"
 
 import { PropertyGalleryGrid } from "@/components/property/PropertyGalleryGrid"
@@ -15,7 +15,7 @@ import { SimilarProperties } from "@/components/property/SimilarProperties"
 export function PropertyDetails() {
   const { id } = useParams()
   const property = properties.find((p) => p.id === Number(id))
-  const [activeImg, setActiveImg] = useState(0)
+
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [phone, setPhone] = useState("")

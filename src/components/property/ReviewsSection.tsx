@@ -1,4 +1,4 @@
-import { Star, MessageCircle, MapPin } from "lucide-react"
+import { Star } from "lucide-react"
 import type { Review } from "@/data/mockData"
 
 interface ReviewsSectionProps {

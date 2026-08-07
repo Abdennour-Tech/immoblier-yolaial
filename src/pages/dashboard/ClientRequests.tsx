@@ -2,7 +2,7 @@ import { useState } from "react"
 import { initialClientRequests, type ClientRequest } from "@/data/mockData"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { CheckCircle, Clock, Search, MessageSquare, Phone, X, Send } from "lucide-react"
+import { CheckCircle, Clock, Search, MessageSquare, Phone, Send } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import {
   Dialog,
