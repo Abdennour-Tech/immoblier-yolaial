@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImmoMarket - Trouvez votre bien idéal</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  
+  <style>
+    .hero {
+      position: relative;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-content {
+      max-width: 800px;
+      padding: 0 var(--space-4);
+      z-index: 10;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: var(--space-4);
+      line-height: 1.2;
+      animation: fadeIn 1s ease-out;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: var(--space-6);
+      opacity: 0.9;
+      animation: fadeIn 1.2s ease-out;
+    }
+    
+    .search-bar {
+      background: var(--color-surface);
+      padding: var(--space-3);
+      border-radius: var(--radius-lg);
+      display: flex;
+      gap: var(--space-2);
+      box-shadow: var(--shadow-lg);
+      max-width: 900px;
+      margin: -40px auto 0;
+      position: relative;
+      z-index: 20;
+    }
+    .search-bar form {
+      display: flex;
+      width: 100%;
+      gap: var(--space-2);
+    }
+    .search-bar .form-group {
+      margin-bottom: 0;
+      flex: 1;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: var(--space-6);
+    }
+    .section-title h2 {
+      font-size: var(--font-size-3xl);
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--space-2);
+    }
+    .section-title p {
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .category-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: var(--space-6) var(--space-4);
+      text-align: center;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-secondary);
+    }
+    .category-card .icon-wrapper {
+      width: 64px;
+      height: 64px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--color-secondary);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-4);
+    }
+    .category-card h3 {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .search-bar { flex-direction: column; margin: -20px 20px 0; }
+      .search-bar form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Trouvez la propriété de vos rêves</h1>
+      <p>Découvrez des milliers de biens immobiliers à vendre et à louer dans tout le Maroc. Des offres exclusives par nos agences partenaires.</p>
+    </div>
+  </section>
+
+  <!-- Quick Search -->
+  <div class="container">
+    <div class="search-bar">
+      <form action="properties.html" method="GET">
+        <div class="form-group" style="flex: 2;">
+          <input type="text" name="keyword" class="form-input" placeholder="Où souhaitez-vous habiter ? (Ville, Quartier, CP)">
+        </div>
+        <div class="form-group">
+          <select name="type" class="form-select">
+            <option value="">Acheter ou Louer ?</option>
+            <option value="A Vendre">Acheter</option>
+            <option value="A Louer">Louer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select name="category" class="form-select">
+            <option value="">Type de bien</option>
+            <option value="Appartement">Appartement</option>
+            <option value="Maison">Maison</option>
+            <option value="Villa">Villa</option>
+            <option value="Studio">Studio</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="padding: 0 32px; font-size: 16px;">
+          <svg class="icon" style="margin-right: 8px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Rechercher
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Properties Grid -->
+  <section class="py-8 mt-4">
+    <div class="container">
+      <div class="section-title">
+        <h2 style="font-size: 2rem; color: #111827; font-weight: 700;">Nos biens immobiliers</h2>
+        <p style="font-size: 1.1rem; color: #6b7280; margin-top: 8px;">Découvrez l'ensemble de nos propriétés exclusives disponibles à la vente et à la location.</p>
+      </div>
+      
+      <div class="grid grid-cols-4" id="all-properties-grid">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="../js/router.js"></script>
+  <script>
+  (function() {
+    // ── Inline Agents Data (Morocco) ──
+    const AGENTS = [
+      { id:1, name:"Youssef El Amrani", agency:"Casablanca Premium Immo", logoUrl:"https://ui-avatars.com/api/?name=CPI&background=0F172A&color=fff&font-size=0.4&bold=true" },
+      { id:2, name:"Fatima Zahra Bennani", agency:"Marrakech Luxury Realty", logoUrl:"https://ui-avatars.com/api/?name=MLR&background=C0392B&color=fff&font-size=0.4&bold=true" },
+      { id:3, name:"Karim Tazi", agency:"Rabat Capital Immobilier", logoUrl:"https://ui-avatars.com/api/?name=RCI&background=2563EB&color=fff&font-size=0.4&bold=true" },
+      { id:4, name:"Salma Idrissi", agency:"Tanger Med Properties", logoUrl:"https://ui-avatars.com/api/?name=TMP&background=22C55E&color=fff&font-size=0.4&bold=true" },
+      { id:5, name:"Mehdi Alaoui", agency:"Fès Médina Immobilier", logoUrl:"https://ui-avatars.com/api/?name=FMI&background=475569&color=fff&font-size=0.4&bold=true" },
+      { id:6, name:"Nadia Chraibi", agency:"Agadir Bay Realty", logoUrl:"https://ui-avatars.com/api/?name=ABR&background=F59E0B&color=fff&font-size=0.4&bold=true" },
+      { id:7, name:"Omar Fassi-Fihri", agency:"Atlas Immobilier", logoUrl:"https://ui-avatars.com/api/?name=AI&background=0F172A&color=D4AF37&font-size=0.4&bold=true" },
+      { id:8, name:"Hind Belhaj", agency:"Oujda Est Immo", logoUrl:"https://ui-avatars.com/api/?name=OEI&background=2563EB&color=fff&font-size=0.4&bold=true" },
+      { id:9, name:"Rachid Benjelloun", agency:"Meknès Imperial Realty", logoUrl:"https://ui-avatars.com/api/?name=MIR&background=22C55E&color=fff&font-size=0.4&bold=true" },
+      { id:10, name:"Layla Kettani", agency:"Essaouira Coast Properties", logoUrl:"https://ui-avatars.com/api/?name=ECP&background=475569&color=fff&font-size=0.4&bold=true" },
+      { id:11, name:"Amine Berrada", agency:"Kénitra Nord Immo", logoUrl:"https://ui-avatars.com/api/?name=KNI&background=C0392B&color=fff&font-size=0.4&bold=true" },
+      { id:12, name:"Sara El Mansouri", agency:"Tétouan Rif Immobilier", logoUrl:"https://ui-avatars.com/api/?name=TRI&background=F59E0B&color=fff&font-size=0.4&bold=true" }
+    ];
+
+    // ── Inline Properties Data (24 properties - Morocco, prices in DH) ──
+    const PROPERTIES = [
+      { id:1, title:"Appartement Haut Standing à Gauthier", category:"Appartement", type:"A Vendre", price:2850000, city:"Casablanca", address:"Bd Moulay Youssef, Gauthier", surface:120, bedrooms:3, bathrooms:2, agentId:1, image:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" },
+      { id:2, title:"Villa avec Piscine à la Palmeraie", category:"Villa", type:"A Vendre", price:8500000, city:"Marrakech", address:"Circuit de la Palmeraie", surface:350, bedrooms:5, bathrooms:4, agentId:2, image:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" },
+      { id:3, title:"Appartement Meublé Vue Mer", category:"Appartement", type:"A Louer", price:12000, city:"Tanger", address:"Avenue Mohamed VI, Malabata", surface:85, bedrooms:2, bathrooms:1, agentId:4, image:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" },
+      { id:4, title:"Riad Traditionnel Rénové", category:"Maison", type:"A Vendre", price:3200000, city:"Fès", address:"Derb Sidi Ahmed, Médina", surface:180, bedrooms:4, bathrooms:3, agentId:5, image:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" },
+      { id:5, title:"Plateau de Bureaux Moderne", category:"Bureau", type:"A Louer", price:45000, city:"Casablanca", address:"Tour CFC, Casa Finance City", surface:250, bedrooms:0, bathrooms:2, agentId:1, image:"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" },
+      { id:6, title:"Villa Contemporaine avec Jardin", category:"Villa", type:"A Vendre", price:6200000, city:"Rabat", address:"Hay Riad, Secteur 21", surface:280, bedrooms:4, bathrooms:3, agentId:3, image:"https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80" },
+      { id:7, title:"Local Commercial Centre-Ville", category:"Espace Commercial", type:"A Vendre", price:4500000, city:"Marrakech", address:"Avenue Mohamed V, Guéliz", surface:95, bedrooms:0, bathrooms:1, agentId:2, image:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" },
+      { id:8, title:"Villa Pieds dans l'Eau", category:"Villa", type:"A Vendre", price:12000000, city:"Tanger", address:"Cap Spartel", surface:400, bedrooms:5, bathrooms:5, agentId:4, image:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" },
+      { id:9, title:"Penthouse avec Terrasse Panoramique", category:"Appartement", type:"A Vendre", price:5800000, city:"Casablanca", address:"Corniche Ain Diab", surface:200, bedrooms:4, bathrooms:3, agentId:1, image:"https://images.unsplash.com/photo-1502672260266-1c1e59fe8415?auto=format&fit=crop&w=800&q=80" },
+      { id:10, title:"Studio Meublé Proche Université", category:"Studio", type:"A Louer", price:3500, city:"Rabat", address:"Quartier Agdal", surface:35, bedrooms:1, bathrooms:1, agentId:3, image:"https://images.unsplash.com/photo-1493809842364-78f7308cdd62?auto=format&fit=crop&w=800&q=80" },
+      { id:11, title:"Riad de Luxe avec Spa", category:"Maison", type:"A Vendre", price:15000000, city:"Marrakech", address:"Riad Zitoun Jdid, Médina", surface:500, bedrooms:8, bathrooms:6, agentId:2, image:"https://images.unsplash.com/photo-1568605114967-8130f3a36e1f?auto=format&fit=crop&w=800&q=80" },
+      { id:12, title:"Appartement Neuf Résidence Fermée", category:"Appartement", type:"A Vendre", price:1450000, city:"Kénitra", address:"Résidence Al Wifaq, Centre", surface:90, bedrooms:3, bathrooms:1, agentId:11, image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" },
+      { id:13, title:"Immeuble de Bureaux Standing", category:"Bureau", type:"A Louer", price:85000, city:"Casablanca", address:"Bd Zerktouni, Maârif", surface:500, bedrooms:0, bathrooms:4, agentId:1, image:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" },
+      { id:14, title:"Duplex de Charme Art Déco", category:"Appartement", type:"A Vendre", price:3900000, city:"Casablanca", address:"Bd d'Anfa", surface:160, bedrooms:3, bathrooms:2, agentId:1, image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" },
+      { id:15, title:"Maison Traditionnelle avec Patio", category:"Maison", type:"A Vendre", price:1800000, city:"Meknès", address:"Quartier Ismaïlia", surface:140, bedrooms:3, bathrooms:2, agentId:9, image:"https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" },
+      { id:16, title:"Espace Coworking Équipé", category:"Bureau", type:"A Louer", price:25000, city:"Rabat", address:"Technopolis, Salé", surface:200, bedrooms:0, bathrooms:2, agentId:3, image:"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" },
+      { id:17, title:"Villa d'Exception Vue Océan", category:"Villa", type:"A Vendre", price:22000000, city:"Casablanca", address:"Dar Bouazza, Bord de mer", surface:600, bedrooms:6, bathrooms:5, agentId:1, image:"https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=800&q=80" },
+      { id:18, title:"T3 Lumineux avec Balcon", category:"Appartement", type:"A Louer", price:8500, city:"Agadir", address:"Quartier Talborjt", surface:80, bedrooms:2, bathrooms:1, agentId:6, image:"https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=800&q=80" },
+      { id:19, title:"Terrain Constructible Vue Mer", category:"Terrain", type:"A Vendre", price:2200000, city:"Essaouira", address:"Route de Safi, Km 5", surface:1200, bedrooms:0, bathrooms:0, agentId:10, image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" },
+      { id:20, title:"Studio Standing Marina", category:"Studio", type:"A Vendre", price:980000, city:"Tanger", address:"Tanger City Center, Marina", surface:42, bedrooms:1, bathrooms:1, agentId:4, image:"https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=800&q=80" },
+      { id:21, title:"Duplex avec Rooftop Privé", category:"Appartement", type:"A Vendre", price:4200000, city:"Rabat", address:"Hassan, Centre-Ville", surface:150, bedrooms:3, bathrooms:2, agentId:3, image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" },
+      { id:22, title:"Ferme Rénovée avec Verger", category:"Maison", type:"A Vendre", price:5500000, city:"Meknès", address:"Route d'Ifrane, Km 12", surface:350, bedrooms:5, bathrooms:3, agentId:9, image:"https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" },
+      { id:23, title:"Boutique Emplacement Premium", category:"Espace Commercial", type:"A Louer", price:35000, city:"Marrakech", address:"Place Jemaa el-Fna", surface:60, bedrooms:0, bathrooms:1, agentId:2, image:"https://images.unsplash.com/photo-1604709177225-055f99402ea3?auto=format&fit=crop&w=800&q=80" },
+      { id:24, title:"Villa Moderne Quartier Souissi", category:"Villa", type:"A Vendre", price:9500000, city:"Rabat", address:"Souissi, Ambassades", surface:320, bedrooms:5, bathrooms:4, agentId:3, image:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    // ── Helper Functions ──
+    function formatPrice(price) {
+      return new Intl.NumberFormat('fr-MA', { maximumFractionDigits:0 }).format(price) + ' DH';
+    }
+
+    function getAgent(agentId) {
+      return AGENTS.find(a => a.id === agentId) || null;
+    }
+
+    // Favorites
+    function getFavorites() {
+      try { return JSON.parse(localStorage.getItem('immo_favorites') || '[]'); } catch(e) { return []; }
+    }
+    function isFavorite(id) { return getFavorites().includes(id); }
+    function toggleFavorite(id) {
+      let favs = getFavorites();
+      const idx = favs.indexOf(id);
+      if (idx === -1) { favs.push(id); } else { favs.splice(idx, 1); }
+      localStorage.setItem('immo_favorites', JSON.stringify(favs));
+      return idx === -1;
+    }
+    // Make toggle accessible from onclick
+    window._toggleFav = function(evt, id) {
+      evt.preventDefault(); evt.stopPropagation();
+      const btn = evt.currentTarget;
+      const added = toggleFavorite(id);
+      if (added) { btn.classList.add('active'); } else { btn.classList.remove('active'); }
+    };
+
+    function buildCard(p) {
+      const agent = getAgent(p.agentId);
+      const agentName = agent ? agent.name : 'Agent';
+      const fav = isFavorite(p.id);
+
+      return `
+        <div class="card property-card" data-id="${p.id}">
+          <div class="card-image-wrapper">
+            <img src="${p.image}" alt="${p.title}" class="card-image" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge-blue">${p.category}</span>
+              <span class="badge badge-green">${p.type}</span>
+            </div>
+            <button class="btn-icon btn-favorite ${fav ? 'active' : ''}" style="position:absolute;top:8px;right:8px;z-index:10;" onclick="window._toggleFav(event,${p.id})" title="Ajouter aux favoris">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+          </div>
+          <div class="card-content">
+            <div class="card-price">${formatPrice(p.price)}</div>
+            <h3 class="card-title" title="${p.title}">${p.title}</h3>
+            <div class="card-address">
+              <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              ${p.address}, ${p.city}
+            </div>
+            <div class="card-features">
+              <div class="card-feature" title="Surface">
+                <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"></path><path d="M4 12h16"></path><path d="M12 4v16"></path></svg>
+                ${p.surface} m²
+              </div>
+              <div class="card-feature" title="Chambres">
+                <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                ${p.bedrooms} ch
+              </div>
+              <div class="card-feature" title="Salles de bain">
+                <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M2 12h20"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M10 8V6a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"></path></svg>
+                ${p.bathrooms} sdb
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--color-border);padding-top:12px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${agent ? `<img src="${agent.logoUrl}" alt="${agent.agency}" style="width:24px;height:24px;border-radius:4px;object-fit:contain;background:white;border:1px solid var(--color-border);">` : ''}
+                <div style="display:flex;flex-direction:column;line-height:1.2;">
+                  <span class="text-xs text-primary font-medium">${agentName}</span>
+                  ${agent ? `<span class="text-xs text-muted" style="font-size:10px;">${agent.agency}</span>` : ''}
+                </div>
+              </div>
+              <a href="property-details.html?id=${p.id}" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">Voir détails</a>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // ── Render on DOM ready ──
+    document.addEventListener('DOMContentLoaded', function() {
+      const grid = document.getElementById('all-properties-grid');
+      if (grid) {
+        grid.innerHTML = PROPERTIES.map(buildCard).join('');
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

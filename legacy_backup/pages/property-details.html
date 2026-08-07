@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImmoMarket - Détails du bien</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 250px 250px;
+      gap: var(--space-2);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-6);
+    }
+    
+    .gallery-item {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      transition: opacity var(--transition-fast);
+    }
+    
+    .gallery-item:hover {
+      opacity: 0.9;
+    }
+    
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .details-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-6);
+    }
+
+    .details-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      border: 1px solid var(--color-border);
+      margin-bottom: var(--space-4);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text);
+    }
+
+    .feature-item .icon {
+      color: var(--color-secondary);
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 300px;
+      background-color: var(--color-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      margin-top: var(--space-4);
+    }
+
+    .sticky-sidebar {
+      position: sticky;
+      top: 90px;
+    }
+
+    @media (max-width: 900px) {
+      .details-layout { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+      .gallery-item:first-child { grid-row: auto; }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <main class="container py-8 flex-grow" id="property-container">
+    <div style="text-align: center; padding: 48px;">
+      <p class="text-xl">Chargement des détails...</p>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/router.js"></script>
+  <script>
+    document.addEventListener('data-ready', () => {
+      const id = Utils.getURLParam('id');
+      const property = DataStore.getPropertyById(id);
+      const container = document.getElementById('property-container');
+      
+      if (!property) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 48px;">
+            <h2 class="text-2xl font-bold mb-4">Bien introuvable</h2>
+            <p class="text-muted mb-6">Le bien que vous cherchez n'existe pas ou a été retiré.</p>
+            <a href="properties.html" class="btn btn-primary">Retour à la liste</a>
+          </div>
+        `;
+        return;
+      }
+      
+      const agent = DataStore.getAgentById(property.agentId);
+      const isFav = Utils.isFavorite(property.id);
+      
+      let galleryHtml = '';
+      if (property.images && property.images.length > 0) {
+        const mainImg = property.images[0];
+        const img2 = property.images[1] || mainImg;
+        const img3 = property.images[2] || mainImg;
+        
+        galleryHtml = `
+          <div class="gallery-grid">
+            <img src="\${mainImg}" alt="Vue principale" class="gallery-item">
+            <img src="\${img2}" alt="Vue 2" class="gallery-item">
+            <img src="\${img3}" alt="Vue 3" class="gallery-item">
+          </div>
+        `;
+      }
+
+      let featuresHtml = '';
+      if (property.features && property.features.length > 0) {
+        featuresHtml = property.features.map(f => `
+          <div class="feature-item">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            \${f}
+          </div>
+        `).join('');
+      }
+
+      container.innerHTML = `
+        <!-- Header -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-4);">
+          <div>
+            <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-2);">
+              <span class="badge badge-blue">\${property.category}</span>
+              <span class="badge badge-green">\${property.type}</span>
+            </div>
+            <h1 class="text-h1" style="margin-bottom: var(--space-2);">\${property.title}</h1>
+            <p class="text-lg text-muted" style="display: flex; align-items: center; gap: 8px;">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              \${property.address}, \${property.city}
+            </p>
+          </div>
+          <div style="text-align: right;">
+            <div class="text-h2 text-secondary" style="margin-bottom: var(--space-2);">\${Utils.formatPrice(property.price)}</div>
+            <button class="btn btn-outline" onclick="Utils.handleFavoriteClick(event, \${property.id})" id="fav-btn-\${property.id}">
+              <svg class="icon \${isFav ? 'text-error' : ''}" viewBox="0 0 24 24" style="\${isFav ? 'fill: currentColor;' : ''}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              \${isFav ? 'Sauvegardé' : 'Sauvegarder'}
+            </button>
+          </div>
+        </div>
+
+        \${galleryHtml}
+
+        <div class="details-layout">
+          <div class="main-content">
+            <div class="details-card">
+              <h2 class="text-h3" style="margin-bottom: var(--space-4);">Caractéristiques</h2>
+              <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-4); margin-bottom: var(--space-4);">
+                <div style="text-align: center;">
+                  <svg class="icon text-muted" style="width: 32px; height: 32px; margin: 0 auto 8px;" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"></path><path d="M4 12h16"></path><path d="M12 4v16"></path></svg>
+                  <div class="font-bold text-lg">\${property.surface} m²</div>
+                  <div class="text-xs text-muted">Surface</div>
+                </div>
+                <div style="text-align: center;">
+                  <svg class="icon text-muted" style="width: 32px; height: 32px; margin: 0 auto 8px;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                  <div class="font-bold text-lg">\${property.bedrooms}</div>
+                  <div class="text-xs text-muted">Chambres</div>
+                </div>
+                <div style="text-align: center;">
+                  <svg class="icon text-muted" style="width: 32px; height: 32px; margin: 0 auto 8px;" viewBox="0 0 24 24"><path d="M2 12h20"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M10 8V6a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"></path></svg>
+                  <div class="font-bold text-lg">\${property.bathrooms}</div>
+                  <div class="text-xs text-muted">Salles de bain</div>
+                </div>
+                <div style="text-align: center;">
+                  <svg class="icon text-muted" style="width: 32px; height: 32px; margin: 0 auto 8px;" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                  <div class="font-bold text-lg">\${property.garage || 0}</div>
+                  <div class="text-xs text-muted">Garage</div>
+                </div>
+              </div>
+              
+              <h3 class="font-semibold text-lg" style="margin-bottom: var(--space-3);">Les petits plus</h3>
+              <div class="feature-list">
+                \${featuresHtml || '<span class="text-muted">Aucun équipement spécifié.</span>'}
+              </div>
+            </div>
+
+            <div class="details-card">
+              <h2 class="text-h3" style="margin-bottom: var(--space-3);">Description du bien</h2>
+              <p style="line-height: 1.8; color: var(--color-text-muted);">
+                Découvrez ce magnifique bien situé idéalement à \${property.city}. 
+                Offrant des prestations de qualité, cette propriété de \${property.surface} m² saura vous séduire par ses volumes et sa luminosité.
+                <br><br>
+                Composé de \${property.bedrooms} chambres spacieuses et de \${property.bathrooms} salles de bain, l'agencement a été pensé pour un confort de vie optimal.
+                Parfaitement adapté pour \${property.type === 'A Vendre' ? "un investissement ou une résidence principale" : "une location longue durée"}.
+                <br><br>
+                N'hésitez pas à contacter notre agent pour organiser une visite et découvrir tout le potentiel de ce bien exceptionnel.
+              </p>
+            </div>
+
+            <div class="details-card">
+              <h2 class="text-h3" style="margin-bottom: var(--space-3);">Localisation</h2>
+              <p class="text-muted">\${property.address}, \${property.city}</p>
+              <div class="map-placeholder">
+                <div style="text-align: center;">
+                  <svg class="icon" style="width: 48px; height: 48px; margin: 0 auto 8px; opacity: 0.5;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <p>Intégration Google Maps</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="sticky-sidebar">
+              <div class="details-card">
+                <h3 class="font-semibold text-lg" style="margin-bottom: var(--space-4);">Contacter l'agent</h3>
+                
+                <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4);">
+                  <img src="\${agent ? (agent.avatarUrl || 'https://ui-avatars.com/api/?name='+agent.name) : 'https://ui-avatars.com/api/?name=Agent'}" style="width: 60px; height: 60px; border-radius: var(--radius-full); object-fit: cover;">
+                  <div>
+                    <div class="font-bold text-lg">\${agent ? agent.name : 'Agent Immobilier'}</div>
+                    <div class="text-sm text-muted">\${agent ? agent.agency : 'ImmoMarket'}</div>
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4);">
+                  <a href="tel:\${agent ? agent.phone : '#'}" class="btn btn-outline" style="justify-content: center;">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    Afficher le numéro
+                  </a>
+                  <a href="https://wa.me/\${agent ? agent.phone.replace(/\\s/g,'') : '#'}" target="_blank" class="btn" style="background-color: #25D366; color: white; justify-content: center;">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    WhatsApp
+                  </a>
+                </div>
+
+                <form>
+                  <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Votre nom" required>
+                  </div>
+                  <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Votre email" required>
+                  </div>
+                  <div class="form-group">
+                    <input type="tel" class="form-input" placeholder="Votre téléphone">
+                  </div>
+                  <div class="form-group">
+                    <textarea class="form-textarea" placeholder="Je suis intéressé(e) par ce bien. Merci de me recontacter." required></textarea>
+                  </div>
+                  <button type="button" class="btn btn-primary" style="width: 100%;" onclick="alert('Message envoyé avec succès !')">Envoyer un message</button>
+                </form>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+      
+      // Update page title
+      document.title = `ImmoMarket - ${property.title}`;
+    });
+  </script>
+</body>
+</html>

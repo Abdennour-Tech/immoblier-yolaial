@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "name": "Alexandre Dumas",
+    "agency": "Paris Premium Properties",
+    "logoUrl": "https://ui-avatars.com/api/?name=PPP&background=0F172A&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/men/32.jpg",
+    "email": "a.dumas@parispremium.fr",
+    "phone": "06 12 34 56 78",
+    "propertiesCount": 14,
+    "status": "Actif"
+  },
+  {
+    "id": 2,
+    "name": "Juliette Binoche",
+    "agency": "Riviera Exclusive",
+    "logoUrl": "https://ui-avatars.com/api/?name=RE&background=2563EB&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/women/44.jpg",
+    "email": "juliette@riviera-exclusive.fr",
+    "phone": "06 98 76 54 32",
+    "propertiesCount": 8,
+    "status": "Actif"
+  },
+  {
+    "id": 3,
+    "name": "Marc Lavoine",
+    "agency": "Lyon Habitat Immobilier",
+    "logoUrl": "https://ui-avatars.com/api/?name=LHI&background=22C55E&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/men/85.jpg",
+    "email": "m.lavoine@lyonhabitat.fr",
+    "phone": "06 11 22 33 44",
+    "propertiesCount": 5,
+    "status": "Actif"
+  },
+  {
+    "id": 4,
+    "name": "Sophie Marceau",
+    "agency": "Bordeaux Grands Crus Immo",
+    "logoUrl": "https://ui-avatars.com/api/?name=BGC&background=475569&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/women/68.jpg",
+    "email": "sophie@bordeaux-gc.fr",
+    "phone": "06 44 55 66 77",
+    "propertiesCount": 21,
+    "status": "Inactif"
+  },
+  {
+    "id": 5,
+    "name": "Omar Sy",
+    "agency": "Capitale Invest",
+    "logoUrl": "https://ui-avatars.com/api/?name=CI&background=0F172A&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/men/22.jpg",
+    "email": "omar.sy@capitaleinvest.fr",
+    "phone": "06 77 88 99 00",
+    "propertiesCount": 3,
+    "status": "Actif"
+  },
+  {
+    "id": 6,
+    "name": "Marion Cotillard",
+    "agency": "Lille Flandres Immobilier",
+    "logoUrl": "https://ui-avatars.com/api/?name=LFI&background=2563EB&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg",
+    "email": "marion@lilleflandres.fr",
+    "phone": "06 99 88 77 66",
+    "propertiesCount": 11,
+    "status": "Actif"
+  },
+  {
+    "id": 7,
+    "name": "Jean Dujardin",
+    "agency": "Sud-Ouest Immobilier",
+    "logoUrl": "https://ui-avatars.com/api/?name=SOI&background=22C55E&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/men/55.jpg",
+    "email": "jean.d@sudouest-immo.fr",
+    "phone": "06 55 44 33 22",
+    "propertiesCount": 6,
+    "status": "Actif"
+  },
+  {
+    "id": 8,
+    "name": "Audrey Tautou",
+    "agency": "Toulouse Capitole Immo",
+    "logoUrl": "https://ui-avatars.com/api/?name=TCI&background=475569&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/women/24.jpg",
+    "email": "audrey.t@toulouse-capitole.fr",
+    "phone": "06 22 33 44 55",
+    "propertiesCount": 9,
+    "status": "Actif"
+  },
+  {
+    "id": 9,
+    "name": "Gilles Lellouche",
+    "agency": "Azur Real Estate",
+    "logoUrl": "https://ui-avatars.com/api/?name=ARE&background=0F172A&color=D4AF37&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/men/45.jpg",
+    "email": "g.lellouche@azurreal.fr",
+    "phone": "06 33 22 11 00",
+    "propertiesCount": 2,
+    "status": "Suspendu"
+  },
+  {
+    "id": 10,
+    "name": "Léa Seydoux",
+    "agency": "Nantes Atlantique Immo",
+    "logoUrl": "https://ui-avatars.com/api/?name=NAI&background=2563EB&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/women/49.jpg",
+    "email": "lea.s@nantes-atlantique.fr",
+    "phone": "06 11 00 99 88",
+    "propertiesCount": 15,
+    "status": "Actif"
+  },
+  {
+    "id": 11,
+    "name": "Pierre Niney",
+    "agency": "Strasbourg Cathédrale Immo",
+    "logoUrl": "https://ui-avatars.com/api/?name=SCI&background=22C55E&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+    "email": "pierre.n@strasbourg-immo.fr",
+    "phone": "06 88 77 66 55",
+    "propertiesCount": 7,
+    "status": "Actif"
+  },
+  {
+    "id": 12,
+    "name": "Camille Cottin",
+    "agency": "Montpellier Soleil Immobilier",
+    "logoUrl": "https://ui-avatars.com/api/?name=MSI&background=F59E0B&color=fff&font-size=0.4&bold=true",
+    "avatarUrl": "https://randomuser.me/api/portraits/women/9.jpg",
+    "email": "camille@montpellier-soleil.fr",
+    "phone": "06 77 66 55 44",
+    "propertiesCount": 10,
+    "status": "Actif"
+  }
+]

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImmoMarket - Contact</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <main class="container py-8 flex-grow">
+    
+    <div style="max-width: 600px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: var(--space-6);">
+        <h1 class="text-h2" style="margin-bottom: var(--space-2);">Nous contacter</h1>
+        <p class="text-muted">Une question ? Un problème ? N'hésitez pas à nous écrire.</p>
+      </div>
+
+      <div class="card" style="padding: var(--space-6);">
+        <form>
+          <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input type="text" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Adresse email</label>
+            <input type="email" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Sujet</label>
+            <select class="form-select" required>
+              <option value="">Sélectionnez un sujet</option>
+              <option value="support">Support technique</option>
+              <option value="partenariat">Devenir agence partenaire</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" required></textarea>
+          </div>
+          
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="alert('Message envoyé avec succès !')">Envoyer</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../js/router.js"></script>
+</body>
+</html>
