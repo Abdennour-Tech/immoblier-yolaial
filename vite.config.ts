@@ -4,7 +4,7 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/imobilie/',
+  base: '/immoblier-yolaial/',
   plugins: [react()],
   resolve: {
     alias: {
