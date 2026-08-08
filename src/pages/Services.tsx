@@ -41,7 +41,7 @@ export function Services() {
     <div>
       {/* Hero */}
       <div className="relative bg-slate-900 py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: "url('/images/properties/p5.jpg')" }} />
+        <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/properties/p5.jpg)` }} />
         <div className="container relative z-10 text-center">
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-5xl font-serif text-white mb-4">
             Nos Services

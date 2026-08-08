@@ -73,9 +73,9 @@ export interface Property {
 
 // In this single-agency app, these are the staff members of "L'Agence Premium"
 export const agents: Agent[] = [
-  { id: 1, name: "Youssef El Amrani", role: "Directeur d'Agence", phone: "+212 6 00 00 00 01", email: "youssef@agencepremium.ma", image: "/images/agents/agent-1.jpg", isSuperhost: true, responseRate: 100, responseTime: "dans l'heure", joinedDate: "2015" },
-  { id: 2, name: "Fatima Zahra Bennani", role: "Consultante Luxe", phone: "+212 6 00 00 00 02", email: "fatima@agencepremium.ma", image: "/images/agents/agent-2.jpg", isSuperhost: true, responseRate: 98, responseTime: "dans les 2 heures", joinedDate: "2018" },
-  { id: 3, name: "Karim Tazi", role: "Expert Immobilier", phone: "+212 6 00 00 00 03", email: "karim@agencepremium.ma", image: "/images/agents/agent-3.jpg", isSuperhost: false, responseRate: 95, responseTime: "dans la journée", joinedDate: "2020" },
+  { id: 1, name: "Youssef El Amrani", role: "Directeur d'Agence", phone: "+212 6 00 00 00 01", email: "youssef@agencepremium.ma", image: import.meta.env.BASE_URL + "images/agents/agent-1.jpg", isSuperhost: true, responseRate: 100, responseTime: "dans l'heure", joinedDate: "2015" },
+  { id: 2, name: "Fatima Zahra Bennani", role: "Consultante Luxe", phone: "+212 6 00 00 00 02", email: "fatima@agencepremium.ma", image: import.meta.env.BASE_URL + "images/agents/agent-2.jpg", isSuperhost: true, responseRate: 98, responseTime: "dans les 2 heures", joinedDate: "2018" },
+  { id: 3, name: "Karim Tazi", role: "Expert Immobilier", phone: "+212 6 00 00 00 03", email: "karim@agencepremium.ma", image: import.meta.env.BASE_URL + "images/agents/agent-3.jpg", isSuperhost: false, responseRate: 95, responseTime: "dans la journée", joinedDate: "2020" },
 ];
 
 // Helper to add Airbnb-style mock data to properties
@@ -176,7 +176,7 @@ const rawProperties: Property[] = [
     bedrooms: 3,
     bathrooms: 2,
     agentId: 1,
-    images: ["/images/properties/p1-1.jpg", "/images/properties/p1-2.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p1-1.jpg", import.meta.env.BASE_URL + "images/properties/p1-2.jpg"],
     features: ["Balcon", "Climatisation centralisée", "Parking titré"],
     description: "Superbe appartement traversant au cœur de Gauthier, finitions haut de gamme, marbre au sol et boiserie en chêne.",
     isFeatured: true
@@ -193,7 +193,7 @@ const rawProperties: Property[] = [
     bedrooms: 5,
     bathrooms: 4,
     agentId: 2,
-    images: ["/images/properties/p2.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p2.jpg"],
     features: ["Piscine privée", "Jardin paysager", "Cheminée", "Chambre de personnel"],
     description: "Une oasis de tranquillité. Cette somptueuse villa de style arabo-andalou offre de vastes espaces de vie ouverts sur un jardin luxuriant.",
     isFeatured: true
@@ -210,7 +210,7 @@ const rawProperties: Property[] = [
     bedrooms: 2,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p3.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p3.jpg"],
     features: ["Vue Mer", "Meublé", "Résidence sécurisée"],
     description: "Appartement moderne entièrement meublé, offrant une vue imprenable sur la baie de Tanger depuis son grand balcon."
   },
@@ -226,7 +226,7 @@ const rawProperties: Property[] = [
     bedrooms: 4,
     bathrooms: 3,
     agentId: 2,
-    images: ["/images/properties/p4.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p4.jpg"],
     features: ["Patio arboré", "Fontaine", "Terrasse panoramique"],
     description: "Magnifique Riad restauré dans le respect des traditions fassies, zellige beldi et plâtre sculpté."
   },
@@ -242,7 +242,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 2,
     agentId: 1,
-    images: ["/images/properties/p5.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p5.jpg"],
     features: ["Fibre optique", "Open space", "Salles de réunion vitrées", "Vue dégagée"],
     description: "Bureaux premium situés au cœur du quartier financier de Casablanca."
   },
@@ -258,7 +258,7 @@ const rawProperties: Property[] = [
     bedrooms: 4,
     bathrooms: 3,
     agentId: 3,
-    images: ["/images/properties/p6.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p6.jpg"],
     features: ["Architecture moderne", "Grandes baies vitrées", "Cuisine équipée", "Garage double"],
     description: "Villa aux lignes épurées et volumes généreux, située dans l'un des quartiers les plus prisés de Rabat."
   },
@@ -274,7 +274,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 1,
     agentId: 2,
-    images: ["/images/properties/p7.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p7.jpg"],
     features: ["Emplacement numéro 1", "Vitrine de 8m", "Mezzanine"],
     description: "Local exceptionnel sur l'artère principale de Guéliz, idéal pour enseigne de luxe ou franchise."
   },
@@ -290,7 +290,7 @@ const rawProperties: Property[] = [
     bedrooms: 5,
     bathrooms: 5,
     agentId: 1,
-    images: ["/images/properties/p8.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p8.jpg"],
     features: ["Accès direct plage", "Piscine à débordement", "Domotique complète"],
     description: "Un bien rare et prestigieux offrant une vue à 180° sur le détroit de Gibraltar.",
     isFeatured: true
@@ -307,7 +307,7 @@ const rawProperties: Property[] = [
     bedrooms: 4,
     bathrooms: 3,
     agentId: 1,
-    images: ["/images/properties/p9.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p9.jpg"],
     features: ["Toit terrasse privatif", "Jacuzzi", "Double exposition"],
     description: "Penthouse exclusif avec vaste terrasse aménagée dominant l'océan Atlantique."
   },
@@ -323,7 +323,7 @@ const rawProperties: Property[] = [
     bedrooms: 1,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p10.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p10.jpg"],
     features: ["Meublé", "Fibre optique incluse", "Sécurisé"],
     description: "Petit cocon idéal pour étudiant ou jeune actif, situé à deux pas du tramway."
   },
@@ -339,7 +339,7 @@ const rawProperties: Property[] = [
     bedrooms: 8,
     bathrooms: 6,
     agentId: 2,
-    images: ["/images/properties/p11.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p11.jpg"],
     features: ["Hammam traditionnel", "Bassin chauffé", "Maison d'hôtes exploitée"],
     description: "Véritable joyau architectural, ce riad titré est actuellement exploité comme maison d'hôtes de prestige."
   },
@@ -355,7 +355,7 @@ const rawProperties: Property[] = [
     bedrooms: 3,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p12.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p12.jpg"],
     features: ["Espaces verts", "Aire de jeux", "Sécurité 24/7"],
     description: "Appartement neuf, jamais habité, parfait pour une petite famille dans un environnement sécurisé."
   },
@@ -371,7 +371,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 4,
     agentId: 1,
-    images: ["/images/properties/p13.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p13.jpg"],
     features: ["Immeuble indépendant", "Ascenseur privatif", "Climatisation"],
     description: "Plateaux de bureaux sur deux niveaux, idéals pour siège social d'entreprise."
   },
@@ -387,7 +387,7 @@ const rawProperties: Property[] = [
     bedrooms: 3,
     bathrooms: 2,
     agentId: 1,
-    images: ["/images/properties/p14.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p14.jpg"],
     features: ["Belle hauteur sous plafond", "Moulures d'époque", "Parquet massif"],
     description: "Appartement d'exception conservant tout le cachet de l'architecture Art Déco casablancaise."
   },
@@ -403,7 +403,7 @@ const rawProperties: Property[] = [
     bedrooms: 3,
     bathrooms: 2,
     agentId: 2,
-    images: ["/images/properties/p15.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p15.jpg"],
     features: ["Zellige", "Patio central", "Terrasse"],
     description: "Charmante demeure traditionnelle située dans un quartier calme et historique."
   },
@@ -419,7 +419,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 2,
     agentId: 3,
-    images: ["/images/properties/p16.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p16.jpg"],
     features: ["Mobilier inclus", "Internet très haut débit", "Cuisine aménagée"],
     description: "Espace de travail moderne et prêt à l'emploi au cœur de la zone franche technologique."
   },
@@ -435,7 +435,7 @@ const rawProperties: Property[] = [
     bedrooms: 6,
     bathrooms: 5,
     agentId: 1,
-    images: ["/images/properties/p17.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p17.jpg"],
     features: ["Cinéma privé", "Salle de sport", "Piscine miroir", "Accès plage"],
     description: "La quintessence du luxe. Cette villa offre des prestations uniques et une vue spectaculaire sur l'océan."
   },
@@ -451,7 +451,7 @@ const rawProperties: Property[] = [
     bedrooms: 2,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p18.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p18.jpg"],
     features: ["Orientation plein sud", "Cuisine américaine", "Proche commerces"],
     description: "Bel appartement ensoleillé, idéalement situé près de la nouvelle marina d'Agadir."
   },
@@ -467,7 +467,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 0,
     agentId: 2,
-    images: ["/images/properties/p19.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p19.jpg"],
     features: ["Titre foncier", "Viabilisé", "Autorisation de construire"],
     description: "Magnifique parcelle offrant une vue dégagée, prête pour la construction de votre villa de rêve."
   },
@@ -483,7 +483,7 @@ const rawProperties: Property[] = [
     bedrooms: 1,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p20.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p20.jpg"],
     features: ["Vue port", "Finition marbre", "Parking sous-sol"],
     description: "Investissement locatif idéal. Studio luxueux au cœur du quartier des affaires et des loisirs de Tanger."
   },
@@ -499,7 +499,7 @@ const rawProperties: Property[] = [
     bedrooms: 3,
     bathrooms: 2,
     agentId: 1,
-    images: ["/images/properties/p21.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p21.jpg"],
     features: ["Cheminée", "Terrasse aménagée", "Vue Tour Hassan"],
     description: "Appartement duplex unique, alliant le charme de l'ancien à des prestations modernes."
   },
@@ -515,7 +515,7 @@ const rawProperties: Property[] = [
     bedrooms: 5,
     bathrooms: 3,
     agentId: 2,
-    images: ["/images/properties/p22.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p22.jpg"],
     features: ["Oliveraie", "Puits", "Dépendances"],
     description: "Propriété de caractère sur un domaine de 2 hectares, offrant calme et sérénité absolue."
   },
@@ -531,7 +531,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 1,
     agentId: 2,
-    images: ["/images/properties/p23.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p23.jpg"],
     features: ["Fort trafic", "Rénové", "Toutes activités"],
     description: "Emplacement commercial exceptionnel bénéficiant d'un flux piétonnier touristique inégalé."
   },
@@ -547,7 +547,7 @@ const rawProperties: Property[] = [
     bedrooms: 5,
     bathrooms: 4,
     agentId: 3,
-    images: ["/images/properties/p24.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p24.jpg"],
     features: ["Quartier diplomatique", "Piscine", "Finitions bois précieux"],
     description: "Somptueuse villa neuve proposant des matériaux nobles, située dans un des quartiers les plus exclusifs du royaume."
   },
@@ -566,7 +566,7 @@ const rawProperties: Property[] = [
     bedrooms: 1,
     bathrooms: 1,
     agentId: 1,
-    images: ["/images/properties/p25.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p25.jpg"],
     features: ["Cuisine équipée", "Balcon", "Gardiennage"],
     description: "Appartement lumineux au cœur du quartier Mâarif, idéal pour jeune professionnel. Très bien entretenu, proche de toutes commodités."
   },
@@ -582,7 +582,7 @@ const rawProperties: Property[] = [
     bedrooms: 4,
     bathrooms: 2,
     agentId: 2,
-    images: ["/images/properties/p26.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p26.jpg"],
     features: ["Garage 2 voitures", "Jardin", "Cave", "Système alarme"],
     description: "Belle maison sur 3 niveaux avec un grand garage et un patio intérieur agréable. Quartier calme, proche école et commerces."
   },
@@ -598,7 +598,7 @@ const rawProperties: Property[] = [
     bedrooms: 4,
     bathrooms: 2,
     agentId: 3,
-    images: ["/images/properties/p27.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p27.jpg"],
     features: ["Double salon", "Grande cuisine", "Débarras", "Balcons"],
     description: "Spacieux appartement familial dans une résidence récente et sécurisée. Idéal pour une grande famille cherchant du volume et du confort."
   },
@@ -614,7 +614,7 @@ const rawProperties: Property[] = [
     bedrooms: 1,
     bathrooms: 1,
     agentId: 1,
-    images: ["/images/properties/p28.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p28.jpg"],
     features: ["Neuf", "Ascenseur", "Résidence sécurisée", "Proche plage"],
     description: "Studio idéal pour investissement locatif ou pied-à-terre. Livraison immédiate, à 5 minutes de la plage d'Agadir."
   },
@@ -630,7 +630,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 0,
     agentId: 1,
-    images: ["/images/properties/p29.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p29.jpg"],
     features: ["Titre foncier", "Raccordement électrique", "Voies d'accès larges", "Clôturé"],
     description: "Grand terrain industriel dans une zone en plein développement. Autorisation de construire disponible. Accès poids lourds."
   },
@@ -646,7 +646,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 1,
     agentId: 2,
-    images: ["/images/properties/p30.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p30.jpg"],
     features: ["Grand rideau métallique", "Fosse mécanique", "Local de stockage", "Accès facile"],
     description: "Garage spacieux idéal pour atelier mécanique, stockage ou activité artisanale. Emplacement premium avec forte visibilité."
   },
@@ -662,7 +662,7 @@ const rawProperties: Property[] = [
     bedrooms: 2,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p31.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p31.jpg"],
     features: ["Neuf", "Parquet", "Cuisine américaine équipée", "Ascenseur"],
     description: "Appartement neuf entièrement terminé, finitions contemporaines, dans une résidence moderne à proximité du centre historique de Tanger."
   },
@@ -678,7 +678,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 0,
     agentId: 2,
-    images: ["/images/properties/p32.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p32.jpg"],
     features: ["Titre foncier pur", "Eau et électricité en bordure", "Zone villa R+1"],
     description: "Terrain rectangulaire de 400 m² avec plan topographique. Idéal pour construire une villa individuelle ou deux maisons mitoyennes."
   },
@@ -694,7 +694,7 @@ const rawProperties: Property[] = [
     bedrooms: 4,
     bathrooms: 3,
     agentId: 1,
-    images: ["/images/properties/p33.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p33.jpg"],
     features: ["Grande terrasse", "Cheminée", "Garage privé", "Jardin potager"],
     description: "Charmante maison de ville meublée sur 3 niveaux avec terrasse-rooftop offrant une vue sur les toits de la médina. Location annuelle ou saisonnière."
   },
@@ -710,7 +710,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 2,
     agentId: 3,
-    images: ["/images/properties/p34.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p34.jpg"],
     features: ["Hauteur sous plafond 5m", "Grandes baies vitrées", "Bureau direction", "Parking client 20 places"],
     description: "Espace commercial exceptionnel avec grande façade vitrée, idéal pour showroom, salle d'exposition ou grande enseigne de retail."
   },
@@ -726,7 +726,7 @@ const rawProperties: Property[] = [
     bedrooms: 2,
     bathrooms: 2,
     agentId: 2,
-    images: ["/images/properties/p35.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p35.jpg"],
     features: ["Jardin privatif 80 m²", "Rez-de-chaussée", "Piscine commune", "Gardien 24h"],
     description: "Appartement en rez-de-chaussée avec accès direct sur un jardin privatif ombragé. Résidence calme avec piscine et espace de jeux."
   },
@@ -742,7 +742,7 @@ const rawProperties: Property[] = [
     bedrooms: 5,
     bathrooms: 4,
     agentId: 1,
-    images: ["/images/properties/p36.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p36.jpg"],
     features: ["Construction récente", "Domotique", "Panneau solaires", "Espace SPA"],
     description: "Somptueuse maison construite sur mesure en 2023, alliant architecture bioclimatique et équipements technologiques de dernière génération."
   },
@@ -758,7 +758,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p37.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p37.jpg"],
     features: ["Mobilier inclus", "Internet 1 Gbps", "Salle de réunion", "Sécurité 24h"],
     description: "Bureau meublé et connecté dans la célèbre tour Twin Center. Disponible immédiatement. Prestations hôtelières en option."
   },
@@ -774,7 +774,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 0,
     agentId: 2,
-    images: ["/images/properties/p38.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p38.jpg"],
     features: ["1 hectare", "Source d'eau", "Puits", "Oliviers centenaires"],
     description: "Magnifique domaine agricole sur la plaine du Saïs. Sol fertile, idéal pour culture d'oliviers, arboriculture ou projet agro-touristique."
   },
@@ -790,7 +790,7 @@ const rawProperties: Property[] = [
     bedrooms: 1,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p39.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p39.jpg"],
     features: ["Vue mer imprenable", "Décoré avec goût", "Wifi haut débit", "Linge de maison inclus"],
     description: "Charmant studio bohème dans la médina d'Essaouira avec vue sur l'Atlantique. Location au mois, idéal pour créatifs et voyageurs."
   },
@@ -806,7 +806,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 1,
     agentId: 1,
-    images: ["/images/properties/p40.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p40.jpg"],
     features: ["Double hauteur", "Portail motorisé", "Mezzanine", "Titre foncier"],
     description: "Grand garage avec dépôt sur deux niveaux. Idéal pour entreprise de transport, stock marchandise ou activité de distribution."
   },
@@ -822,7 +822,7 @@ const rawProperties: Property[] = [
     bedrooms: 2,
     bathrooms: 1,
     agentId: 2,
-    images: ["/images/properties/p41.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p41.jpg"],
     features: ["Rénovation complète 2025", "Parquet chêne", "Climatisation réversible", "Cave"],
     description: "Appartement entièrement rénové avec des matériaux de qualité. Vue dégagée depuis les deux balcons. Disponible de suite."
   },
@@ -838,7 +838,7 @@ const rawProperties: Property[] = [
     bedrooms: 4,
     bathrooms: 3,
     agentId: 1,
-    images: ["/images/properties/p42.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p42.jpg"],
     features: ["Jardin tropical 300 m²", "Piscine chauffée", "Barbecue", "Personnel disponible"],
     description: "Villa de villégiature avec jardin planté de palmiers et bougainvilliers. Cadre paradisiaque à 200m de l'océan. Location mensuelle ou saisonnière."
   },
@@ -854,7 +854,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 0,
     agentId: 3,
-    images: ["/images/properties/p43.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p43.jpg"],
     features: ["Vue panoramique", "Accès piste", "Urbanisé", "Calme absolu"],
     description: "Terrain exceptionnel surplombant la ville bleue de Chefchaouen. Vue panoramique sur le Rif. Idéal pour éco-lodge ou maison de montagne."
   },
@@ -870,7 +870,7 @@ const rawProperties: Property[] = [
     bedrooms: 3,
     bathrooms: 2,
     agentId: 1,
-    images: ["/images/properties/p44.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p44.jpg"],
     features: ["Balcon panoramique", "Cave + parking", "Concierge", "Ascenseur privatif"],
     description: "Appartement de prestige dans l'un des immeubles les plus emblématiques de Casablanca. Finitions marbre et menuiseries laquées."
   },
@@ -886,7 +886,7 @@ const rawProperties: Property[] = [
     bedrooms: 3,
     bathrooms: 1,
     agentId: 2,
-    images: ["/images/properties/p45.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p45.jpg"],
     features: ["Pierre et bois naturel", "Citerne d'eau", "Terrain agricole 1000 m²", "Annexe indépendante"],
     description: "Propriété rurale pleine de charme avec matériaux traditionnels. Idéale pour projet de gîte, retraite ou résidence secondaire écologique."
   },
@@ -902,7 +902,7 @@ const rawProperties: Property[] = [
     bedrooms: 0,
     bathrooms: 1,
     agentId: 3,
-    images: ["/images/properties/p46.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p46.jpg"],
     features: ["Vitrine 6m", "Réserve 20 m²", "Climatisé", "Alarme installée"],
     description: "Local en angle avec double vitrine donnant sur les deux axes principaux. Quartier en pleine effervescence commerciale. Toutes activités autorisées."
   },
@@ -918,7 +918,7 @@ const rawProperties: Property[] = [
     bedrooms: 2,
     bathrooms: 2,
     agentId: 1,
-    images: ["/images/properties/p47.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p47.jpg"],
     features: ["Vue mer à 180°", "Piscine sur le toit", "Concierge", "Parking sécurisé"],
     description: "Appartement au 14ème étage avec une vue spectaculaire sur l'Atlantique et la marina. Résidence avec piscine sur toit-terrasse et salle de sport."
   },
@@ -934,7 +934,7 @@ const rawProperties: Property[] = [
     bedrooms: 3,
     bathrooms: 2,
     agentId: 2,
-    images: ["/images/properties/p48.jpg"],
+    images: [import.meta.env.BASE_URL + "images/properties/p48.jpg"],
     features: ["Jardin", "Garage", "Cuisine équipée", "Volets roulants"],
     description: "Maison propre et bien entretenue dans un quartier résidentiel apprécié. Parfaite pour une famille souhaitant s'installer dans un environnement tranquille."
   }

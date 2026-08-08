@@ -25,7 +25,7 @@ export function Home() {
     return {
       ...tc,
       count: matchingProps.length,
-      imageUrl: representative?.images[0] ?? "/images/hero/hero-bg.jpg",
+      imageUrl: representative?.images[0] ?? `${import.meta.env.BASE_URL}images/hero/hero-bg.jpg`,
     }
   })
 
@@ -70,7 +70,7 @@ export function Home() {
       <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: "url('/images/hero/hero-bg.jpg')" }}
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero/hero-bg.jpg)` }}
         >
           <div className="absolute inset-0 bg-slate-900/40" />
         </div>
@@ -257,7 +257,7 @@ export function Home() {
             </div>
             <div className="relative h-[600px] rounded-lg overflow-hidden shadow-2xl">
               <img 
-                src="/images/home-interior.jpg" 
+                src={`${import.meta.env.BASE_URL}images/home-interior.jpg`} 
                 alt="Intérieur luxueux" 
                 className="w-full h-full object-cover"
               />

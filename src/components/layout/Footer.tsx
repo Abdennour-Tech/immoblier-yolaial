@@ -7,7 +7,7 @@ export function Footer() {
       <div className="container grid grid-cols-1 md:grid-cols-4 gap-12">
         <div className="space-y-4">
           <Link to="/" className="flex items-center gap-2">
-            <img src="/images/yolaila.png" alt="YOLAILA" className="h-[120px] w-auto object-contain brightness-0 invert opacity-90" />
+            <img src={`${import.meta.env.BASE_URL}images/yolaila.png`} alt="YOLAILA" className="h-[120px] w-auto object-contain brightness-0 invert opacity-90" />
           </Link>
           <p className="text-sm text-slate-400 mt-4 leading-relaxed">
             Votre partenaire d'exception pour l'immobilier de luxe au Maroc. 

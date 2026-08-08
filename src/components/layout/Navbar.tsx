@@ -22,7 +22,7 @@ export function Navbar() {
       <div className="container flex h-20 items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <img src="/images/yolaila.png" alt="YOLAILA" className="h-[80px] w-auto object-contain scale-125 ml-2" />
+          <img src={`${import.meta.env.BASE_URL}images/yolaila.png`} alt="YOLAILA" className="h-[80px] w-auto object-contain scale-125 ml-2" />
         </Link>
 
         {/* Desktop nav */}

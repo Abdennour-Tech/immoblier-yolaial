@@ -83,7 +83,7 @@ export function DashboardLayout() {
             <p className="font-semibold text-slate-900">Youssef El Amrani</p>
           </div>
           <div className="flex items-center gap-3">
-            <img src="/images/agents/agent-1.jpg" alt="Admin" className="w-9 h-9 rounded-full object-cover border-2 border-border" />
+            <img src={`${import.meta.env.BASE_URL}images/agents/agent-1.jpg`} alt="Admin" className="w-9 h-9 rounded-full object-cover border-2 border-border" />
           </div>
         </header>
 

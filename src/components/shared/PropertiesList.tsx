@@ -55,7 +55,7 @@ export function PropertiesList({ listingType }: PropertiesListProps) {
       <div className="relative bg-slate-900 py-24 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: "url('/images/hero/hero-bg.jpg')" }}
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero/hero-bg.jpg)` }}
         />
         <div className="container relative z-10 text-center">
           <motion.h1
